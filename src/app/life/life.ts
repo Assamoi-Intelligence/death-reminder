@@ -203,7 +203,7 @@ export class Life {
   protected readonly reminder = inject(Reminder);
 
   protected readonly units = UNITS;
-  protected readonly unitId = signal<Unit>('weeks');
+  protected readonly unitId = signal<Unit>('hours');
   protected readonly unitIndex = computed(() => UNITS.findIndex((u) => u.id === this.unitId()));
   protected readonly unit = computed(() => UNITS[this.unitIndex()]);
 
