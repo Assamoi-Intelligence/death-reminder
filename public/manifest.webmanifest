@@ -1,0 +1,9 @@
+{
+  "name": "Death Reminder",
+  "short_name": "Death Reminder",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d0606",
+  "theme_color": "#0d0606",
+  "icons": [{ "src": "favicon.ico", "sizes": "48x48", "type": "image/x-icon" }]
+}
