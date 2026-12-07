@@ -25,7 +25,10 @@ import { addYears, frToIso, isoToFr, maskDay, todayIso, yearsBetween } from '../
         </p>
       </div>
 
-      <form [formRoot]="profileForm" class="mt-10 flex flex-1 flex-col gap-6 lg:mt-0">
+      <form
+        [formRoot]="profileForm"
+        class="glass mt-10 flex flex-1 flex-col gap-6 rounded-3xl p-5 sm:p-8 lg:mt-0 lg:flex-none"
+      >
         @for (f of fields; track f.key; let i = $index) {
           @let field = profileForm[f.key];
           @let showError = field().touched() && field().invalid();
@@ -44,7 +47,7 @@ import { addYears, frToIso, isoToFr, maskDay, todayIso, yearsBetween } from '../
               [attr.aria-invalid]="showError"
               [attr.aria-describedby]="f.key + '-hint ' + f.key + '-error'"
               (input)="f.key === 'birth' && maskDate($event, field)"
-              class="h-12 rounded-sm border border-ash-500 bg-ash-900 px-4 text-base text-ash-50 transition-colors duration-300 placeholder:text-ash-400 focus:border-blood focus:outline-2 focus:outline-offset-2 focus:outline-blood aria-[invalid=true]:border-red-400"
+              class="h-12 rounded-xl border border-ash-500 bg-ash-950/40 px-4 shadow-[inset_0_1px_2px_rgb(13_6_6/0.5)] text-base text-ash-50 transition-colors duration-300 placeholder:text-ash-400 focus:border-blood focus:outline-2 focus:outline-offset-2 focus:outline-blood aria-[invalid=true]:border-red-400"
             />
             <p [id]="f.key + '-hint'" class="text-sm text-ash-400">{{ f.hint }}</p>
             <p [id]="f.key + '-error'" class="text-sm text-red-400" aria-live="polite">
@@ -58,14 +61,14 @@ import { addYears, frToIso, isoToFr, maskDay, todayIso, yearsBetween } from '../
         <div class="mt-auto flex flex-col gap-3 pt-6">
           <button
             type="submit"
-            class="h-14 rounded-sm bg-blood font-medium text-ash-950 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blood active:scale-[0.98]"
+            class="h-14 rounded-xl bg-blood font-medium shadow-[inset_0_1px_0_rgb(255_236_232/0.35)] text-ash-950 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blood active:scale-[0.98]"
           >
             {{ editing ? 'Enregistrer' : 'Commencer' }}
           </button>
           @if (editing) {
             <a
               routerLink="/"
-              class="flex h-12 items-center justify-center rounded-sm text-ash-300 focus-visible:outline-2 focus-visible:outline-blood"
+              class="flex h-12 items-center justify-center rounded-xl text-ash-300 focus-visible:outline-2 focus-visible:outline-blood"
               >Annuler</a
             >
           }

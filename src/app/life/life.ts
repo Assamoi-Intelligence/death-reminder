@@ -36,15 +36,15 @@ const hms = (ms: number) => {
         </p>
         <a
           routerLink="/setup"
-          class="-mr-3 flex h-11 items-center rounded-sm px-3 text-sm text-ash-300 transition-colors hover:text-ash-50 focus-visible:outline-2 focus-visible:outline-blood"
+          class="glass flex h-11 items-center rounded-full px-4 text-sm text-ash-300 transition-colors hover:text-ash-50 focus-visible:outline-2 focus-visible:outline-blood"
           >Modifier</a
         >
       </header>
 
       <div
-        class="mt-8 grid gap-10 lg:mt-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-20"
+        class="mt-8 grid gap-5 lg:mt-16 lg:gap-y-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:grid-rows-[auto_1fr] lg:gap-x-20"
       >
-        <div class="motion-safe:animate-rise">
+        <div class="glass rounded-3xl p-5 motion-safe:animate-rise sm:p-8">
           <h1 class="text-2xl lg:text-3xl font-medium tracking-tight text-ash-50">
             {{ profile.name }}, il te reste
           </h1>
@@ -67,25 +67,25 @@ const hms = (ms: number) => {
             aria-valuemin="0"
             aria-valuemax="100"
             [attr.aria-valuenow]="percentValue()"
-            class="mt-5 h-1.5 overflow-hidden bg-ash-800"
+            class="mt-5 h-1.5 overflow-hidden rounded-full bg-ash-950/60"
           >
             <div
-              class="h-full origin-left bg-blood transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
+              class="h-full origin-left rounded-full bg-blood transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)]"
               [style.transform]="'scaleX(' + stats().ratio + ')'"
             ></div>
           </div>
 
           <fieldset class="mt-10">
             <legend class="sr-only">Unité de temps</legend>
-            <div class="relative grid grid-cols-3 rounded-sm border border-ash-800 bg-ash-900 p-1">
+            <div class="relative grid grid-cols-3 rounded-xl border border-ash-800 bg-ash-950/50 p-1 shadow-[inset_0_1px_2px_rgb(13_6_6/0.6)]">
               <span
                 aria-hidden="true"
-                class="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-sm bg-ash-100 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                class="absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-lg bg-ash-100 shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
                 [style.transform]="'translateX(' + unitIndex() * 100 + '%)'"
               ></span>
               @for (u of units; track u.id) {
                 <label
-                  class="relative flex h-11 cursor-pointer select-none items-center justify-center rounded-sm text-sm font-medium transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blood"
+                  class="relative flex h-11 cursor-pointer select-none items-center justify-center rounded-lg text-sm font-medium transition-colors duration-300 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-blood"
                   [class.text-ash-950]="unit().id === u.id"
                   [class.text-ash-300]="unit().id !== u.id"
                 >
@@ -106,7 +106,7 @@ const hms = (ms: number) => {
 
         <section
           aria-label="Visualisation"
-          class="motion-safe:animate-rise lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          class="glass rounded-3xl p-5 motion-safe:animate-rise sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
           style="animation-delay: 120ms"
         >
           @if (unit().columns) {
@@ -128,7 +128,7 @@ const hms = (ms: number) => {
               </li>
             </ul>
           } @else {
-            <div class="border-y border-ash-800 py-6 sm:py-8">
+            <div>
               <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-6 sm:gap-10">
                 <app-hourglass
                   class="w-20 sm:w-28"
@@ -158,7 +158,7 @@ const hms = (ms: number) => {
 
         <section
           aria-labelledby="reminder-title"
-          class="border-t border-ash-800 pt-6 motion-safe:animate-rise lg:self-start"
+          class="glass rounded-3xl p-5 motion-safe:animate-rise sm:p-8 lg:self-start"
           style="animation-delay: 240ms"
         >
           <h2 id="reminder-title" class="font-medium text-ash-100">Rappel quotidien</h2>
@@ -183,7 +183,7 @@ const hms = (ms: number) => {
             <button
               type="button"
               (click)="reminder.enable(summary(), today())"
-              class="mt-4 h-12 w-full rounded-sm border border-ash-500 font-medium text-ash-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blood active:scale-[0.98]"
+              class="mt-4 h-12 w-full rounded-xl border border-ash-500 bg-ash-50/5 font-medium text-ash-100 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blood active:scale-[0.98]"
             >
               {{
                 reminder.permission() === 'granted'

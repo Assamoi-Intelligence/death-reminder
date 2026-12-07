@@ -6,8 +6,8 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
   template: `
     @if (splash()) {
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-ash-950 px-8">
-        <figure class="max-w-md text-center motion-safe:animate-rise">
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-ash-950/70 px-5 backdrop-blur-2xl">
+        <figure class="glass max-w-md rounded-3xl px-8 py-10 text-center motion-safe:animate-rise">
           <blockquote class="text-xl leading-relaxed text-ash-100 italic">
             « Enseigne-nous à bien compter nos jours, afin que nous appliquions notre cœur à la
             sagesse. »
