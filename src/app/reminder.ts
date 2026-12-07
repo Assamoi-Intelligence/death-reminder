@@ -29,6 +29,6 @@ export class Reminder {
       return;
     localStorage.setItem(KEY, day);
     const reg = await this.registration;
-    await reg.showNotification('Death Reminder', { body, tag: 'daily', icon: 'favicon.ico' });
+    await reg.showNotification('Death Reminder', { body, tag: 'daily', icon: 'icon-192.png' });
   }
 }
